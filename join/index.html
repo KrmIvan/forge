@@ -3,47 +3,70 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Únete a mi Crew / Join my Crew · FORGE</title>
+<title>Únete a mi Crew · Join my Crew</title>
+<meta name="description" content="Entrenad juntos en Forge Training: chat, logros de equipo y quién ha entrenado esta semana. · Train together: chat, team achievements and who has trained this week.">
+<meta name="robots" content="noindex">
+<meta property="og:site_name" content="Forge Training">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Únete a mi Crew · Join my Crew">
+<meta property="og:description" content="Entrenad juntos en Forge Training: chat, logros de equipo y quién ha entrenado esta semana. · Train together: chat, team achievements and who has trained this week.">
+<meta property="og:url" content="https://krmivan.github.io/forge/join/">
+<meta property="og:image" content="https://krmivan.github.io/forge/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../icon.png">
-<style>:root{--bg:#0b0f14;--surface:#141a22;--text:#e8edf2;--muted:#9aa6b2;--accent:#22d3ee;--line:#243040}
-@media (prefers-color-scheme:light){:root{--bg:#f6f8fa;--surface:#fff;--text:#111820;--muted:#55606c;--accent:#0891b2;--line:#dde3e9}}
+<style>:root{--bg:#0e1014;--surface:#171a20;--text:#eef1f6;--muted:#9aa3b2;--accent:#5b8cff;--on:#fff;--btn:#3a66e0;--line:#262b34}
+@media (prefers-color-scheme:light){:root{--bg:#f6f7fa;--surface:#fff;--text:#12151b;--muted:#566072;--accent:#2f5bd8;--line:#dfe3ea}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 main{max-width:760px;margin:0 auto;padding:24px 16px 64px}header{display:flex;align-items:center;gap:12px;margin-bottom:24px}
-header img{width:44px;height:44px;border-radius:12px}header a{color:var(--text);text-decoration:none;font-weight:800;letter-spacing:.08em;font-size:20px}
-h1{font-size:28px;line-height:1.25;margin:8px 0 16px}h2{font-size:19px;margin:28px 0 8px}a{color:var(--accent)}ul{padding-left:22px}li{margin:4px 0}
+header img{width:44px;height:44px;border-radius:12px}header a{color:var(--text);text-decoration:none;font-weight:800;font-size:20px}
+h1{font-size:clamp(26px,6vw,36px);line-height:1.2;margin:8px 0 16px;text-wrap:balance}h2{font-size:20px;margin:28px 0 8px}a{color:var(--accent)}ul{padding-left:22px}li{margin:4px 0}
 nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}nav a{padding:4px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--muted);font-size:14px}
-nav a[aria-current]{color:var(--bg);background:var(--accent);border-color:var(--accent)}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;margin:16px 0}
-.btn{display:inline-block;background:var(--accent);color:#04161b;font-weight:700;padding:12px 20px;border-radius:12px;text-decoration:none;margin:4px 8px 4px 0}
-.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}.code{font:700 32px/1.2 ui-monospace,monospace;letter-spacing:.2em}
-.muted{color:var(--muted);font-size:14px}footer{margin-top:40px;color:var(--muted);font-size:14px}</style>
+nav a[aria-current]{color:var(--on);background:var(--btn);border-color:var(--btn)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;margin:16px 0}.card h2:first-child{margin-top:0}
+.btn{display:inline-block;background:var(--btn);color:var(--on);font-weight:700;padding:14px 22px;border-radius:12px;text-decoration:none;margin:4px 8px 4px 0}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}.code{font:700 34px/1.2 ui-monospace,monospace;letter-spacing:.2em;margin:4px 0 12px}
+table{width:100%;border-collapse:collapse;margin:8px 0 16px}th{color:var(--muted);font-size:13px;font-weight:600;text-align:left}td,th{padding:9px 8px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td+td,th+th{white-space:nowrap;text-align:right;padding-right:0;padding-left:8px;font-variant-numeric:tabular-nums}
+.shots{display:flex;gap:12px;overflow-x:auto;padding:4px 0 12px;margin:16px 0}.shots img{height:460px;width:auto;border-radius:16px;flex:none}
+.muted{color:var(--muted);font-size:14px}[hidden]{display:none!important}footer{margin-top:40px;color:var(--muted);font-size:14px}</style>
 </head>
 <body>
 <main>
-<header><img src="../icon.png" alt=""><a href="../">FORGE</a></header>
-<h1>Únete a mi Crew · Join my Crew</h1>
+<header><img src="../icon.png" alt="" width="44" height="44"><a href="../">Forge Training</a></header>
+<h1 id="title">Te han invitado a una Crew</h1>
+<p id="body">Entrenad juntos en Forge Training: chat, logros de equipo y quién ha entrenado esta semana.</p>
 <div class="card">
-<p class="muted">Código de invitación · Invite code</p>
+<p class="muted" id="label">Código de invitación</p>
 <p class="code" id="code">——————</p>
-<p><a class="btn" id="open" href="https://play.google.com/store/apps/details?id=com.ForgeTraining">Abrir en FORGE · Open in FORGE</a><a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.ForgeTraining">Google Play</a></p>
-<p class="muted">Si no tienes FORGE, instálala y escribe el código en Perfil › Crews.<br>If you don't have FORGE, install it and type the code in Profile › Crews.</p>
+<p><a class="btn" id="open" href="https://play.google.com/store/apps/details?id=com.ForgeTraining">Abrir en Forge Training</a><a class="btn ghost" id="store" href="https://play.google.com/store/apps/details?id=com.ForgeTraining">Instalar desde Google Play</a></p>
+<p class="muted" id="help">¿Es tu primera vez? Instala la app con este botón y el código irá contigo. Si no aparece, escríbelo en Perfil › Crews.</p>
+<p class="muted" id="other" hidden>Forge Training es una app para Android.</p>
 </div>
 <script>
 (function () {
-  var raw = new URLSearchParams(location.search).get('code') || '';
-  var code = raw.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
-  if (!code) return;
-  document.getElementById('code').textContent = code;
-  var fallback = encodeURIComponent('https://play.google.com/store/apps/details?id=com.ForgeTraining');
-  var link = /android/i.test(navigator.userAgent)
-    ? 'intent://crews?code=' + code + '#Intent;scheme=forge;package=com.ForgeTraining;S.browser_fallback_url=' + fallback + ';end'
-    : 'forge://crews?code=' + code;
-  var open = document.getElementById('open');
-  open.href = link;
-  if (/android/i.test(navigator.userAgent)) location.href = link;
+var T = {"es":{"title":"Te han invitado a una Crew","body":"Entrenad juntos en Forge Training: chat, logros de equipo y quién ha entrenado esta semana.","label":"Código de invitación","open":"Abrir en Forge Training","store":"Instalar desde Google Play","help":"¿Es tu primera vez? Instala la app con este botón y el código irá contigo. Si no aparece, escríbelo en Perfil › Crews.","other":"Forge Training es una app para Android."},"en":{"title":"You've been invited to a Crew","body":"Train together in Forge Training: chat, team achievements and who has trained this week.","label":"Invite code","open":"Open in Forge Training","store":"Get it on Google Play","help":"First time here? Install the app with this button and the code goes with you. If it doesn't show up, type it in Profile › Crews.","other":"Forge Training is an Android app."},"fr":{"title":"On t'invite dans une Crew","body":"Entraînez-vous ensemble dans Forge Training : chat, succès d'équipe et qui s'est entraîné cette semaine.","label":"Code d'invitation","open":"Ouvrir dans Forge Training","store":"Installer depuis Google Play","help":"C'est ta première fois ? Installe l'app avec ce bouton et le code te suit. S'il n'apparaît pas, écris-le dans Profil › Crews.","other":"Forge Training est une app Android."},"pt":{"title":"Convidaram-te para uma Crew","body":"Treinem juntos no Forge Training: chat, conquistas de equipa e quem treinou esta semana.","label":"Código de convite","open":"Abrir no Forge Training","store":"Instalar a partir do Google Play","help":"É a tua primeira vez? Instala a app com este botão e o código vai contigo. Se não aparecer, escreve-o em Perfil › Crews.","other":"O Forge Training é uma app para Android."},"de":{"title":"Du wurdest in eine Crew eingeladen","body":"Trainiert zusammen in Forge Training: Chat, Team-Erfolge und wer diese Woche trainiert hat.","label":"Einladungscode","open":"In Forge Training öffnen","store":"Bei Google Play installieren","help":"Zum ersten Mal hier? Installiere die App über diesen Button, dann kommt der Code mit. Falls er nicht erscheint, gib ihn unter Profil › Crews ein.","other":"Forge Training ist eine Android-App."},"it":{"title":"Ti hanno invitato in una Crew","body":"Allenatevi insieme in Forge Training: chat, traguardi di squadra e chi si è allenato questa settimana.","label":"Codice di invito","open":"Apri in Forge Training","store":"Installa da Google Play","help":"È la prima volta? Installa l'app con questo pulsante e il codice arriva con te. Se non compare, scrivilo in Profilo › Crews.","other":"Forge Training è un'app per Android."}};
+var LANGS = ["es","en","fr","pt","de","it"];
+var lang = (navigator.languages || [navigator.language || 'es']).map(function (l) { return String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return LANGS.indexOf(l) >= 0; })[0] || 'en';
+var android = /android/i.test(navigator.userAgent);
+var query = new URLSearchParams(location.search);
+var $ = function (id) { return document.getElementById(id); };
+document.documentElement.lang = lang;
+Object.keys(T[lang]).forEach(function (id) { if ($(id)) $(id).textContent = T[lang][id]; });
+var store = function (referrer) { return 'https://play.google.com/store/apps/details?id=com.ForgeTraining' + '&referrer=' + encodeURIComponent(referrer); };
+var intent = function (path, fallback) { return 'intent://' + path + '#Intent;scheme=forge;package=com.ForgeTraining;S.browser_fallback_url=' + encodeURIComponent(fallback) + ';end'; };
+var ready = function (path, referrer) {
+  $('store').href = store(referrer);
+  if (!android) { $('open').hidden = true; $('other').hidden = false; return; }
+  $('open').href = intent(path, store(referrer));
+  if (query.get('n') !== '1') { query.set('n', '1'); location.href = intent(path, location.origin + location.pathname + '?' + query.toString()); }
+};
+var code = (query.get('code') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+if (code.length !== 6) { $('open').hidden = true; return; }
+$('code').textContent = code;
+ready('crews?code=' + code, 'crew=' + code + '&utm_source=crew&utm_medium=invite');
 })();
 </script>
-<footer>KRM Engine Studio · <a href="mailto:krmenginestudio@gmail.com">krmenginestudio@gmail.com</a> · <a href="../privacy/">Privacidad / Privacy</a> · <a href="../terms/">Términos / Terms</a></footer>
+<footer>KRM Engine Studio · <a href="mailto:krmenginestudio@gmail.com">krmenginestudio@gmail.com</a> · <a href="../privacy/">Privacidad</a> · <a href="../terms/">Términos</a></footer>
 </main>
 </body>
 </html>
